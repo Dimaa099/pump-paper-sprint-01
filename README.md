@@ -22,7 +22,7 @@ How it works:
   grow teeth.
 - **Entries with manners** — a curve must be at least 240 slots old, hold
   8–80 SOL of real reserve, and show at least 2.5 SOL of net inflow with at
-  least 5 buys from 6 distinct buyers, a 6–80% rise sitting within 5% of its
+  least 5 buys from 6 distinct buyers, a 6–60% rise sitting within 5% of its
   window high, and no single wallet supplying more than 50% of the buy flow.
   One entry per curve, ever.
 - **A probe sleeve for the bar** — tiny 0.011 SOL round trips on liquid curves
@@ -32,7 +32,7 @@ How it works:
   without paying for turnover the strategy does not need.
 
 Dev grade (kit `grade-local`, process driver, the kit's calibration window):
-net −0.138 SOL with a 1.67% max drawdown over 226 fills on 111 coins — on the
+net −0.086 SOL with a 1.16% max drawdown over 222 fills on 109 coins — on the
 same window the house pilot baselines grade between −0.50 and −9.44 SOL with
 drawdowns up to 95%. This build keeps that discipline and sizes slightly
 larger for a PnL-ranked sprint, so a normal final window leaves it close to

@@ -17,7 +17,7 @@
 //   * Entries: a curve must be seasoned (>= 240 slots), hold 8-80 SOL of real
 //     reserve, and show real broad buying over the last 40 slots (>= 2.5 SOL
 //     net inflow, >= 5 buys, >= 6 distinct buyers, no single wallet over 50%
-//     of the buy flow) with price up 6-80% and sitting within 5% of its
+//     of the buy flow) with price up 6-60% and sitting within 5% of its
 //     window high. One entry per curve, ever; 250-slot cooldown after exit.
 //   * Size: 0.05 SOL per main position, at most 5 main positions open, at
 //     most 0.25 SOL of open cost — never more than 2.5% of the 10 SOL bankroll
@@ -47,7 +47,10 @@ export interface SprintParams {
   minBuyCount: number;
   /** Distinct buyers required over the signal window. */
   minDistinctBuyers: number;
-  /** Price rise over the window must sit inside [minRise, maxRise]. */
+  /** Price rise over the window must sit inside [minRise, maxRise]. A rise
+      past 60% is usually an exhausted pump being bought at the top — the
+      prior Sharpe build capped this at 0.6 and graded best on the same
+      window, so this sprint build takes the same cap. */
   minRise: number;
   maxRise: number;
   /** Current price must be at least this share of the window high. */
@@ -101,7 +104,7 @@ export const DEFAULT_PARAMS: SprintParams = {
   minBuyCount: 5,
   minDistinctBuyers: 6,
   minRise: 0.06,
-  maxRise: 0.8,
+  maxRise: 0.6,
   nearHighShare: 0.95,
   maxSingleBuyerShare: 0.5,
   minReserveSol: 8,
